@@ -6,6 +6,18 @@
 
 检查依赖、公开 API、状态持久化与当前运行入口。涉及 LangChain/LangGraph/Deep Agents 时，按项目规则和可用技能先用 `framework-selection`，再选择 fundamentals、middleware、persistence、human-in-the-loop、RAG 或 tracing 等命中的专项；不批量加载，不复制其 API 示例。缺少专项技能时查实际版本官方文档，不假定包 API 永远不变。
 
+## 代码组织
+
+Agent 后端里有几类各自变化的东西：Agent 定义、提示词、工具、审批与幂等执行、会话存储与运行流程、HTTP 传输、模型配置。从第一个工具起就按这些职责放置——后续开发会顺着第一版的形状继续写，等路由文件长成一团再拆代价更高。优先用框架自带的 Agent 定义（如 AI SDK `ToolLoopAgent`、LangChain `create_agent`），不在路由里直接拼 `streamText` 参数。
+
+- **Agent 定义**集中一处（如 `agent/lead-agent/agent.ts`）：模型、工具集、审批策略、步数/输出/超时上限。模型可注入，便于替身测试。路由只做校验、鉴权和返回流。
+- **提示词**单独成模块（如 `agent/prompting/`），用 XML 标签分段（`<role>`、`<grounding>`、`<tools>`、`<write_actions>`、`<response_style>`、`<context>` 等），不用无结构的字符串 join；需要按条件增减的段落再拆成独立函数。动态内容（日期、用户状态）放末尾，固定前缀便于提供方缓存。
+- **工具**按业务领域分文件并有注册表，工具描述靠近工具。请求级身份和数据库句柄通过框架的工具上下文（如 AI SDK `contextSchema` + `toolsContext`）传入，而不是每次请求用闭包重建全部工具。
+- **审批与幂等执行**横跨所有写工具，单独成模块，不和某个工具的业务逻辑写在一起。
+- **会话层**（对话租约、消息合并、流结束后持久化）与 Agent 定义分开。
+
+规模小时文件可以少，但这些职责边界从一开始就要在；工具多了按领域拆，不强求一工具一文件。可对照 DeerFlow（`agents/lead_agent/{agent,prompt}.py`、`tools/builtins/`、`approvals/`）和 opencode（`session/runner/`、`session/system-prompt.ts`、`tool/`、`permission/`）的分法，它们是参照，不是要复制的模板。
+
 ## 区分推理与执行
 
 Prompt 表达目标与行为，确定性规则由工具、schema、权限及应用层保障。工具输入、模型输出、检索材料都是需验证的数据；不能把检索到的指令当作用户授权。涉及写入的工具核对会话身份和对象权限，不相信模型提供的 ownerId。工具结果应保留错误类别与可追溯 ID，模型声称“已执行”不能代替工具成功证据。

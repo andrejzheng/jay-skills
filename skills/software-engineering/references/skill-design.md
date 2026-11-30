@@ -30,4 +30,6 @@
 
 后端授权边界可按 [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)核查请求级与对象级授权；Agent 状态语义参考 [LangGraph Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)。这些是专项核对入口，不能用文档中的能力介绍推断当前项目已经配置或验收。
 
+Agent 代码组织规则来自 2026-11-30 用户纠错：一个基于 AI SDK 的助手把模型配置、提示词、streamText 参数、流式存库放在一个路由文件，8 个工具和审批执行放在另一个文件，提示词是无分段的字符串 join。用户指出这种形状会被后续开发一直沿用，要求提示词用标签组织、Agent 定义/提示词/工具分目录。对照 DeerFlow、opencode 与 AI SDK v7 `ToolLoopAgent` 后，按共同变化原因归纳为职责清单；保留"规模小时文件可以少"与"参照不是模板"，避免变成固定目录要求。
+
 图片资产规则来自生成背景接入后的用户纠错：仅把 PNG 转 JPEG，遗漏尺寸优化与现代格式评估。规则限定于图片接入和优化，保留矢量、透明、动画与兼容性边界，不固化某次像素尺寸或质量参数。
