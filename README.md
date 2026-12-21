@@ -42,7 +42,7 @@ flowchart LR
 | --- | --- |
 | [skill-eval](./skills/skill-eval/SKILL.md) | 在 Codex 中独立执行技能行为评测、比较基线并按证据评分；检查回归，明确失败与未验证范围，不额外授权外部操作。 |
 | [skill-install-compat](./skills/skill-install-compat/SKILL.md) | 安装或更新技能后，检查手动调用声明并补齐 Codex 伴随配置，保留原版内容及已有配置。 |
-| [sync-to-jay-skills](./skills/sync-to-jay-skills/SKILL.md) | 新技能完成后询问是否同步到 jay-skills；记住本机仓库路径，获得授权后同步技能、更新 README、提交并推送验证。 |
+| [sync-to-jay-skills](./skills/sync-to-jay-skills/SKILL.md) | 创建或更新技能后核对收录情况。用户已长期授权时，直接同步并发布已收录技能的更新，按需更新 README 并验证远端。首次收录先询问。 |
 | [find-docs](./skills/find-docs/SKILL.md) | 通过 Context7 查官方文档，核对库、API 和 CLI 的语法及版本差异。 |
 | [dts-docs](./skills/dts-docs/SKILL.md) | 识别飞渡 DTS 产品与版本，查询 Cloud、Explorer、Engine 或 SDK 官方文档，并核对项目实际接入方式。 |
 | [software-engineering](./skills/software-engineering/SKILL.md) | 实现、调试、重构与审查前端、后端和 Agent 应用，按需加载专项并验证行为；新增依赖或通用机制前先做复用调查（原 reuse-first 已并入）；包含组件库混排的间距失效与图片资产交付案例，要求按显示用途优化尺寸、编码并验证实际接入；项目未启动时由用户启动。 |
