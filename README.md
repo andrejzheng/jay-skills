@@ -10,10 +10,10 @@
 
 ```bash
 # 交互选择要安装的技能和目标 Agent（全局安装）
-npx skills add nangongwentian-fe/jay-skills -g
+npx skills add andrejzheng/jay-skills -g
 
 # 只安装一个技能，例如 software-engineering
-npx skills add nangongwentian-fe/jay-skills --skill software-engineering -g
+npx skills add andrejzheng/jay-skills --skill software-engineering -g
 ```
 
 如果只想在某个项目中使用，在该项目目录运行命令并去掉 `-g`。建议先从实际需要的技能开始，安装前查看对应说明中的工具和环境要求。
