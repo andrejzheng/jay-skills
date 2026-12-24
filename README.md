@@ -45,17 +45,14 @@ flowchart LR
 | [sync-to-jay-skills](./skills/sync-to-jay-skills/SKILL.md) | 创建或更新技能后核对收录情况。用户已长期授权时，直接同步并发布已收录技能的更新，按需更新 README 并验证远端。首次收录先询问。 |
 | [find-docs](./skills/find-docs/SKILL.md) | 通过 Context7 查官方文档，核对库、API 和 CLI 的语法及版本差异。 |
 | [dts-docs](./skills/dts-docs/SKILL.md) | 识别飞渡 DTS 产品与版本，查询 Cloud、Explorer、Engine 或 SDK 官方文档，并核对项目实际接入方式。 |
-| [software-engineering](./skills/software-engineering/SKILL.md) | 实现、调试、重构与审查前端、后端和 Agent 应用，按需加载专项并验证行为；新增依赖或通用机制前先做复用调查（原 reuse-first 已并入）；包含组件库混排的间距失效与图片资产交付案例，要求按显示用途优化尺寸、编码并验证实际接入；按项目选择分支与 worktree，按授权提审，核实合并后清理自建的本地工作树和分支。项目未启动时由用户启动。部署前先提交并推送发布改动，核实远端提交后再部署。 |
+| [software-engineering](./skills/software-engineering/SKILL.md) | 开发、调试与审查前端、后端和 Agent 应用。优先复用现有能力，按需使用分支与 worktree，逐主题提交推送并核实远端，跟进 PR 与合并清理。部署前核实发布提交，交付后清理本次临时文件。 |
 | [chrome-browser-validation](./skills/chrome-browser-validation/SKILL.md) | 通过官方 @Chrome 插件复用现有会话，诊断连接并完成网页调试、交互测试和截图验收。核对站点、环境和账号后可使用已授权的凭据登录。图形验证码的长期授权仅适用于作者本人，其他用户需自行授权。短信、动态码和设备批准由用户处理。 |
-| [git-topic-commit-push](./skills/git-topic-commit-push/SKILL.md) | 每完成一个独立主题并通过检查，立即提交、推送并验证远端；逐主题报告交付状态，推送受阻时明确说明并停止积累提交。 |
-| [commit-before-deploy](./skills/commit-before-deploy/SKILL.md) | 部署前验证、按主题提交并推送代码，确认远端提交后再构建发布；失败时停止部署。 |
 
 ### 文档与工作整理
 
 | 技能 | 适合用来做什么 |
 | --- | --- |
 | [git-work-report](./skills/git-work-report/SKILL.md) | 仅手动调用；默认按当前分支和今天筛选本人提交，以代码块内的中文编号输出可复制日报，保留待验证事项。 |
-| [finish-cleanly](./skills/finish-cleanly/SKILL.md) | 交付前核实最终成果，自动清理本任务已无用途的临时文件和重复副本，保留必要证据与回滚资料。 |
 
 手动生成可复制日报：`$git-work-report 总结今天我提交的工作`。也可指定日期，例如 `$git-work-report 总结 2026-11-15 我提交的工作`。
 
@@ -86,6 +83,8 @@ flowchart LR
 ## 更新已安装的技能
 
 `software-engineering` 替代 `frontend-engineering`，保留此前整合的 `react-engineering`、`split-ui-components` 和 `maintainable-frontend-styles` 能力，并扩展后端与 Agent 工程。迁移时先核对旧安装中的本地定制，安装新技能后移除被替代的旧入口；`chrome-browser-validation` 继续独立维护，供 UI 审查按需使用。
+
+`git-topic-commit-push`、`commit-before-deploy` 和 `finish-cleanly` 已并入 `software-engineering`。先安装或更新统一入口，核对本地定制和脚本中的旧调用，再移除旧安装。原有任务可直接使用 `$software-engineering`，分别参考[主题提交与推送](./skills/software-engineering/references/topic-delivery.md)、[发布检查](./skills/software-engineering/references/release.md)和[交付清理](./skills/software-engineering/references/cleanup.md)。只做本地检查、审查或收尾时不会触发发布。
 
 `reuse-first` 已并入 `software-engineering`（参考文件 `references/reuse-first.md`），只覆盖编码任务；更新后可移除旧的 `reuse-first` 安装：`npx skills remove reuse-first -g`。
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "软件工程"
-  short_description: "实现、调试和审查软件，按项目选择分支与工作树，验证交付并跟进 PR 收尾"
-  default_prompt: "使用 $software-engineering 完成当前软件工程任务，核对边界和现有能力，按需隔离开发，验证行为并按授权完成交付与清理。"
+  short_description: "开发与审查软件，按主题提交推送，跟进 PR、核验部署版本并清理临时文件"
+  default_prompt: "使用 $software-engineering 核对需求与项目边界，按需隔离开发，验证并按授权逐主题交付、核验版本和收尾。"
