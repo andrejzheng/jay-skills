@@ -46,7 +46,7 @@ flowchart LR
 | [find-docs](./skills/find-docs/SKILL.md) | 通过 Context7 查官方文档，核对库、API 和 CLI 的语法及版本差异。 |
 | [dts-docs](./skills/dts-docs/SKILL.md) | 识别飞渡 DTS 产品与版本，查询 Cloud、Explorer、Engine 或 SDK 官方文档，并核对项目实际接入方式。 |
 | [software-engineering](./skills/software-engineering/SKILL.md) | 开发、调试与审查前端、后端和 Agent 应用。优先复用现有能力，按需使用分支与 worktree，逐主题提交推送并核实远端，跟进 PR 与合并清理。部署前核实发布提交，交付后清理本次临时文件。 |
-| [chrome-browser-validation](./skills/chrome-browser-validation/SKILL.md) | 通过官方 @Chrome 插件复用现有会话，诊断连接并完成网页调试、交互测试和截图验收。核对站点、环境和账号后可使用已授权的凭据登录。图形验证码的长期授权仅适用于作者本人，其他用户需自行授权。短信、动态码和设备批准由用户处理。 |
+| [chrome-browser-validation](./skills/chrome-browser-validation/SKILL.md) | 仅限 Codex：通过官方 @Chrome 插件复用现有会话，诊断连接并完成网页调试、交互测试和截图验收；非 Codex 应用应使用自身浏览器能力。核对站点、环境和账号后可使用已授权的凭据登录。图形验证码的长期授权仅适用于作者本人，其他用户需自行授权。短信、动态码和设备批准由用户处理。 |
 
 ### 文档与工作整理
 
@@ -82,7 +82,7 @@ flowchart LR
 
 ## 更新已安装的技能
 
-`software-engineering` 替代 `frontend-engineering`，保留此前整合的 `react-engineering`、`split-ui-components` 和 `maintainable-frontend-styles` 能力，并扩展后端与 Agent 工程。迁移时先核对旧安装中的本地定制，安装新技能后移除被替代的旧入口；`chrome-browser-validation` 继续独立维护，供 UI 审查按需使用。
+`software-engineering` 替代 `frontend-engineering`，保留此前整合的 `react-engineering`、`split-ui-components` 和 `maintainable-frontend-styles` 能力，并扩展后端与 Agent 工程。迁移时先核对旧安装中的本地定制，安装新技能后移除被替代的旧入口；`chrome-browser-validation` 继续独立维护，仅供 Codex 环境中的 UI 审查按需使用，非 Codex 应用使用自身浏览器能力。
 
 `git-topic-commit-push`、`commit-before-deploy` 和 `finish-cleanly` 已并入 `software-engineering`。先安装或更新统一入口，核对本地定制和脚本中的旧调用，再移除旧安装。原有任务可直接使用 `$software-engineering`，分别参考[主题提交与推送](./skills/software-engineering/references/topic-delivery.md)、[发布检查](./skills/software-engineering/references/release.md)和[交付清理](./skills/software-engineering/references/cleanup.md)。只做本地检查、审查或收尾时不会触发发布。
 

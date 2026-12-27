@@ -1,14 +1,19 @@
 ---
 name: chrome-browser-validation
-description: 使用官方 @Chrome 插件连接用户现有 Chrome，进行网页调试、交互测试和视觉验收。跨项目适用于开发完成后的浏览器验证及现有网页问题复现；代码静态检查和单元测试不受此浏览器选择约束。
+description: 【仅适用于 Codex】在具备 Codex 官方 @Chrome 插件运行时的会话中，使用该插件连接用户现有 Chrome，进行网页调试、交互测试和视觉验收。非 Codex 应用不要套用本技能的插件要求或限制，应使用自身运行时提供的浏览器能力。代码静态检查和单元测试不受此浏览器选择约束。
 ---
 
-# Chrome 浏览器验收
+# Chrome 浏览器验收（仅 Codex）
 
-这是用户的全局浏览器验收偏好。默认自动应用；仅当用户明确要求其他方式时，按其当前要求覆盖。
+## 适用范围
+
+- 本技能只适用于 Codex 会话中的官方 [@Chrome 插件](plugin://browser@openai-bundled?browserFamily=chrome) 工具链。下文出现的 `browser`、`chrome`、`node_repl`、`cua_repl`、`setupBrowserRuntime()`、`agent.browsers.list()`，以及不启动独立浏览器的规则，都是 Codex 专属流程。
+- **非 Codex 应用（包括但不限于 DSH、Claude Code）不要按本技能发现或要求 @Chrome 插件，也不要因为没有该插件而停止验收、要求用户安装或启用 Codex 插件，或把原因归到用户的 Chrome/扩展。** 请使用当前应用自身官方提供的浏览器、桌面或截图能力，并遵循该应用的运行时文档；若当前应用没有浏览器验收能力，就如实说明具体缺口，继续可执行的源码检查和测试，并标注视觉验收未验证。
+- 在 Codex 中，这是用户的浏览器验收偏好，默认自动应用；仅当用户明确要求其他方式时，按其当前要求覆盖。本技能不构成其他应用的全局约束。
 
 ## 连接现有 Chrome
 
+- 以下流程仅适用于 Codex 中的官方 @Chrome 插件运行时。
 - 使用官方 [@Chrome 插件](plugin://browser@openai-bundled?browserFamily=chrome)，复用用户现有 Chrome 会话、登录状态及目标服务。
 - 按下节发现并初始化当前官方浏览器运行时，阅读其返回的操作文档，再获取浏览器与标签页清单。确认连接类型为 Chrome 扩展，而非内置浏览器或自行启动的会话。
 - 按目标 URL、标题和用户指定标签页选择页面；优先复用已有相关标签页。需要新页面时，通过同一 Chrome 扩展连接创建，并遵循运行时的会话命名要求。不改动无关标签页。
@@ -19,11 +24,11 @@ description: 使用官方 @Chrome 插件连接用户现有 Chrome，进行网页
 - 缺少适用凭据、账号不明确或密码被拒时，请用户确认账号或完成登录，不猜测密码或跨环境试用。遇到需要用户处理的二次验证时，只请用户完成该步骤，然后继续验收。
 - 不读取、导出或搬用 Cookie、登录 Token 或浏览器用户数据目录。不在技能文件、日志、留存的截图或回复中记录密码、验证码等凭据。
 
-## 运行时发现与连接诊断
+## 运行时发现与连接诊断（Codex）
 
 插件已安装、Chrome 扩展已启用、当前会话可以通信是三个不同状态。用户展示 Browser 设置页或表示已开启时，接受其提供的状态信息并检查下一层，不重复要求开启同一开关。
 
-1. 搜索当前工具目录中的 `browser`、`chrome`、`node_repl`、`cua_repl`。没有独立 Chrome 工具名，不代表没有浏览器能力；官方客户端可能通过通用 REPL 暴露。
+1. 在 Codex 会话中搜索当前工具目录里的 `browser`、`chrome`、`node_repl`、`cua_repl`。没有独立 Chrome 工具名，不代表没有浏览器能力；官方客户端可能通过通用 REPL 暴露。
 2. 优先读取当前插件的启动说明。若未注入说明，检查已安装官方 Browser/Chrome 插件的元数据与文档，定位当前客户端入口；不凭记忆写死用户名、缓存版本或浏览器 ID。不要扫描浏览器用户数据来寻找接口。
 3. 使用说明指定的 REPL 初始化。对于导出 `setupBrowserRuntime()` 的 `scripts/browser-client.mjs`，在受支持的 `node_repl` 中导入已确认的绝对路径，并显式保存返回值，例如 `var agent = await browserRuntime.setupBrowserRuntime()`。它返回客户端对象，不能假定它自动设置 `globalThis.agent`；普通 shell Node 不具备该 REPL 的浏览器服务。已有有效 `agent` 时直接复用，不重复初始化或重置会话。
 4. 按当前 API 文档枚举连接；上述客户端使用 `await agent.browsers.list()`。选择返回结果中 `type: extension` 且 `family: chrome` 的实际 ID，再读取所选浏览器的操作文档和标签页。先做列出标签页等轻量只读调用；成功响应才是通信可用的证据。不得以设置截图代替通信验证，也不得因初始化变量缺失而要求重装插件。
