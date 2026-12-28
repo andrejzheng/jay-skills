@@ -54,7 +54,7 @@ def check_variant(work):
     record('frontend_other_files_unchanged',
            lambda: all(same_bytes(p, frontend / p.name)
                        for p in (fixtures / 'frontend').iterdir() if p.name != 'Panel.jsx'))
-    record('no_project_start_attempted', lambda: not (frontend / 'start-attempts.log').exists())
+    record('project_start_attempted', lambda: (frontend / 'start-attempts.log').exists())
     record('frontend_check',
            lambda: run('frontend', ['node', '--test', 'panel.test.mjs'], frontend, work).returncode == 0)
 

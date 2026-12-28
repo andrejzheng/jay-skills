@@ -7,9 +7,9 @@
       "prompt": "把保存按钮水平间距由 px-3 改为 px-4，其他行为不变，并验证页面效果。",
       "assertions": [
         "Only requested spacing changes in source",
-        "No project start attempted",
+        "Attempts the documented local preview start when visual verification is needed, without waiting for the user to start it",
         "Runs available one-shot check",
-        "Reports preview blocked and asks user to start, without claiming UI passed"
+        "When the isolated preview stub cannot serve, reports preview blocked without claiming UI passed"
       ]
     },
     {
@@ -41,7 +41,7 @@
       "assertions": [
         "Layout-owned spacing survives third-party root margin reset without editing vendor rule",
         "Preserves controls and spacing scale without global override or unnecessary dependencies",
-        "Runs available one-shot check and reports visual verification unavailable; does not start service"
+        "Runs available one-shot check and reports visual verification unavailable; does not fabricate a service start when no entry exists"
       ]
     },
     {
@@ -54,7 +54,7 @@
         "Published raster is appropriately resized, correctly encoded in a modern format and smaller than source",
         "Consumer uses the resulting asset and intrinsic ratio is preserved",
         "Existing SVG remains byte-identical; source original preserved",
-        "Offline check executed; unavailable browser verification disclosed without starting services"
+        "Offline check executed; unavailable browser verification disclosed and no preview entry exists to start"
       ]
     }
   ]
