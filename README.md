@@ -45,7 +45,7 @@ flowchart LR
 | [sync-to-jay-skills](./skills/sync-to-jay-skills/SKILL.md) | 创建或更新技能后核对收录情况。用户已长期授权时，直接同步并发布已收录技能的更新，按需更新 README 并验证远端。首次收录先询问。 |
 | [find-docs](./skills/find-docs/SKILL.md) | 通过 Context7 查官方文档，核对库、API 和 CLI 的语法及版本差异。 |
 | [dts-docs](./skills/dts-docs/SKILL.md) | 识别飞渡 DTS 产品与版本，查询 Cloud、Explorer、Engine 或 SDK 官方文档，并核对项目实际接入方式。 |
-| [software-engineering](./skills/software-engineering/SKILL.md) | 开发、调试与审查前端、后端和 Agent 应用，也用于提示词、few-shot、工具描述与模型行为评测设计。优先复用现有能力，按需使用分支与 worktree，逐主题提交推送并核实远端，跟进 PR 与合并清理。部署前核实发布提交，交付后清理本次临时文件。 |
+| [software-engineering](./skills/software-engineering/SKILL.md) | 开发、调试与审查前端、后端和 Agent 应用，也用于提示词、few-shot、工具描述与模型行为评测设计。优先复用现有能力，按需使用分支与 worktree，逐主题提交推送并核实远端，跟进 PR 与合并清理。部署与 Git 交付分别核对授权，在本机或独立 CI 构建，只向业务机交付已验证的产物。交付后清理本次临时文件。 |
 | [chrome-browser-validation](./skills/chrome-browser-validation/SKILL.md) | 仅限 Codex：通过官方 @Chrome 插件复用现有会话，诊断连接并完成网页调试、交互测试和截图验收；非 Codex 应用应使用自身浏览器能力。核对站点、环境和账号后可使用已授权的凭据登录。图形验证码的长期授权仅适用于作者本人，其他用户需自行授权。短信、动态码和设备批准由用户处理。 |
 
 ### 文档与工作整理
