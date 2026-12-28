@@ -4,6 +4,7 @@
 
 | 问题 | 读取 |
 | --- | --- |
+| 新建或改版页面、设计组件外观、调整视觉层级、界面去「AI 味」 | [界面设计与信息层级](ui-design.md)，在选组件和排版前先明确用户任务。局部修样式或等效重构按原范围处理 |
 | 页面、feature、共享层与数据层归属 | [项目结构](project-structure.md) |
 | 组件欠拆、过拆、共享 API 或交互所有权 | [组件边界](component-boundaries.md) |
 | 边界取舍的具体例子 | [组件示例](component-examples.md) |

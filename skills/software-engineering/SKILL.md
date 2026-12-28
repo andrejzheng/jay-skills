@@ -1,6 +1,6 @@
 ---
 name: software-engineering
-description: 开发、调试、重构与审查前端、后端和 Agent 应用；也用于提示词、few-shot、工具描述与模型行为评测设计，以及生成式 UI、工具驱动组件、artifact 与流式界面顺序设计。用于 Git 分支和 worktree 选择、按主题提交与推送、PR 跟进、合并清理、部署前版本核验及回滚。也用于报告、导出和安装任务交付时清理本次临时文件与重复副本。不用于通用问答或全盘清理。
+description: 开发、调试、重构与审查前端、后端和 Agent 应用。适用于界面设计、调整信息层级和去除 UI 的「AI 味」。也用于提示词、few-shot、工具描述与模型行为评测设计，以及生成式 UI、工具驱动组件、artifact 与流式界面顺序设计。用于 Git 分支和 worktree 选择、按主题提交与推送、PR 跟进、合并清理、部署前版本核验及回滚。也用于报告、导出和安装任务交付时清理本次临时文件与重复副本。不用于通用问答或全盘清理。
 ---
 
 # 软件工程
@@ -46,7 +46,7 @@ description: 开发、调试、重构与审查前端、后端和 Agent 应用；
 | 跨模块职责、公开契约、重构边界 | [工程边界](references/engineering-boundaries.md) |
 | 准备新增依赖、自写通用机制或替换已有能力 | [复用优先](references/reuse-first.md) |
 | 运行异常、接口失败、环境或代理问题 | [故障定位](references/debugging.md) |
-| 前端页面、组件、状态、样式、图片资产或 UI 审查 | [前端路由](references/frontend.md)，再按其中的信号读取专项 |
+| 前端页面、界面设计与改版、组件、状态、样式、图片资产或 UI 审查 | [前端路由](references/frontend.md)，再按其中的信号读取专项 |
 | 后端接口、权限、数据访问、事务或任务执行 | [后端工程](references/backend.md) |
 | 提示词、few-shot、工具描述、空结果/歧义反馈、模型行为评测 | [提示词与行为设计](references/prompt-engineering.md) |
 | 模型调用、Agent 代码组织、状态、恢复、流式结果或工具编排 | [Agent 工程](references/agent-engineering.md) |
