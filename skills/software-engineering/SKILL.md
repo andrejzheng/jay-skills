@@ -1,6 +1,6 @@
 ---
 name: software-engineering
-description: 开发、调试、重构与审查前端、后端和 Agent 应用。用于 Git 分支和 worktree 选择、按主题提交与推送、PR 跟进、合并清理、部署前版本核验及回滚。也用于报告、导出和安装任务交付时清理本次临时文件与重复副本。不用于通用问答或全盘清理。
+description: 开发、调试、重构与审查前端、后端和 Agent 应用；也用于提示词、few-shot、工具描述与模型行为评测设计。用于 Git 分支和 worktree 选择、按主题提交与推送、PR 跟进、合并清理、部署前版本核验及回滚。也用于报告、导出和安装任务交付时清理本次临时文件与重复副本。不用于通用问答或全盘清理。
 ---
 
 # 软件工程
@@ -51,7 +51,8 @@ description: 开发、调试、重构与审查前端、后端和 Agent 应用。
 | 运行异常、接口失败、环境或代理问题 | [故障定位](references/debugging.md) |
 | 前端页面、组件、状态、样式、图片资产或 UI 审查 | [前端路由](references/frontend.md)，再按其中的信号读取专项 |
 | 后端接口、权限、数据访问、事务或任务执行 | [后端工程](references/backend.md) |
-| 模型调用、工具、提示词、Agent 代码组织、状态、恢复、流式结果或评测 | [Agent 工程](references/agent-engineering.md) |
+| 提示词、few-shot、工具描述、空结果/歧义反馈、模型行为评测 | [提示词与行为设计](references/prompt-engineering.md) |
+| 模型调用、Agent 代码组织、状态、恢复、流式结果或工具编排 | [Agent 工程](references/agent-engineering.md) |
 | 源码 Review、验证范围与交付证据 | [审查与验证](references/review-and-verification.md) |
 | 维护本技能、核对设计依据 | [设计依据](references/skill-design.md)、[评测说明](evals/scenarios.md)；日常开发不读取评测答案 |
 
