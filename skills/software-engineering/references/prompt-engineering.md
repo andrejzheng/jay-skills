@@ -1,6 +1,6 @@
 # 提示词与 Agent 行为设计
 
-研究记录、案例与来源：[Agent 提示词工程实践｜PM Bot 案例](https://app.notion.com/p/44499d77540481a3bf08f6d6385803ba?pvs=204)。这里只保留可直接执行的判断与清单，不复制案例全文。
+来自对 Anthropic、OpenAI、DeepSeek 官方文档与 DeepSeek Harness 工具设计说明的整理，以及 PM Bot 摄像头目录查询案例。只保留能改变决策的判断与清单，不记录完整案例。
 
 ## 先定位失败在哪一层
 
